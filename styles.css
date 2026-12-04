@@ -78,15 +78,16 @@ nav a:hover, .contact-link:hover { text-decoration: underline; }
 .bridge-feature .button:hover { background: var(--ink); color: var(--paper); }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .hero-lockup { view-timeline-name: --portrait-view; }
+    .hero-lockup { padding-bottom: max(6cqw, .65rem); }
     .hero-portrait {
+      margin-top: 5.45cqw;
       animation: portrait-parallax linear both;
-      animation-timeline: --portrait-view;
-      animation-range: cover 0% cover 100%;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 115px;
     }
     @keyframes portrait-parallax {
-      from { transform: translateY(-28%); }
-      to { transform: translateY(19%); }
+      from { transform: translateY(0); }
+      to { transform: translateY(5.6cqw); }
     }
     .bridge-feature { view-timeline-name: --bridge-view; }
     .bridge-scene {
