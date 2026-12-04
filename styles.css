@@ -24,17 +24,49 @@ nav a, .contact-link { text-decoration: none; }
 nav a:hover, .contact-link:hover { text-decoration: underline; }
 .contact-link { justify-self: end; }
 .hero { padding-top: clamp(1.6rem, 4vw, 3.5rem); }
-.hero-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1.4rem; }
 .hero-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 27%); gap: clamp(1.25rem, 4vw, 4rem); align-items: start; margin-bottom: 1.5rem; }
 .hero-profile .label { color: var(--muted); margin-bottom: .7rem; }
 .hero-portrait img { height: auto; filter: grayscale(1); }
 h1 { font-size: clamp(2.8rem, 6.75vw, 6.9rem); letter-spacing: -.083em; line-height: .93; font-weight: 900; margin-block: .25em .22em; }
 
-.hero-photo { position: relative; background: #444; }
-.hero-photo img { aspect-ratio: 2.65; object-fit: cover; object-position: center 52%; }
-figcaption { position: absolute; bottom: .6rem; right: .75rem; background: var(--ink); color: white; padding: .1rem .45rem; font-size: .75rem; }
-.hero-bottom { padding-block: 1.5rem 2.2rem; }
-.hero-bottom p { max-width: 38rem; font-size: clamp(1.05rem, 1.65vw, 1.35rem); }
+.bridge-feature {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(28rem, 58vw, 47rem);
+  min-height: clamp(28rem, 74svh, 47rem);
+  color: #fff;
+  background: #272724;
+}
+.hero-photo { position: absolute; inset: 0; overflow: hidden; z-index: -1; }
+.bridge-scene { position: absolute; inset: 0; background: #444 url("viaduct.webp") center 52% / cover no-repeat; }
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(0 0 0 / 88%) 0%, rgb(0 0 0 / 55%) 26%, transparent 70%);
+}
+.hero-photo figcaption { position: absolute; z-index: 1; bottom: .65rem; right: 4vw; color: #fff; font-size: .75rem; }
+.hero-bottom { display: flex; justify-content: space-between; align-items: end; gap: 1.4rem; padding-block: 3rem 3.5rem; }
+.hero-bottom p { max-width: 34rem; font-size: clamp(1.25rem, 2.4vw, 2rem); line-height: 1.25; letter-spacing: -.025em; }
+.bridge-feature .button { border-color: var(--paper); background: var(--paper); color: var(--ink); }
+.bridge-feature .button:hover { background: var(--ink); color: var(--paper); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .bridge-feature { view-timeline-name: --bridge-view; }
+    .bridge-scene {
+      inset-block: -16%;
+      animation: bridge-parallax linear both;
+      animation-timeline: --bridge-view;
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes bridge-parallax {
+      from { transform: translateY(-11%); }
+      to { transform: translateY(11%); }
+    }
+  }
+}
 .button { display: inline-block; padding: .95rem 1.3rem; border: 1px solid var(--ink); background: var(--ink); color: white; text-align: center; text-decoration: none; }
 .button:hover { background: var(--paper); color: var(--ink); }
 .specialties, footer { color: var(--paper); background: var(--ink); }
@@ -70,7 +102,7 @@ footer .button:hover { color: var(--paper); background: var(--ink); border-color
   .hero-intro { grid-template-columns: 1fr; gap: .75rem; }
   h1 { font-size: clamp(2.7rem, 9.6vw, 4.1rem); }
   .hero-profile { width: min(100%, 23rem); }
-  .hero-photo img { aspect-ratio: 1.34; }
+  .bridge-feature { min-height: 31rem; }
   .hero-bottom, .section-head { flex-direction: column; align-items: start; }
   .automation-grid, .specialty-grid { grid-template-columns: 1fr; }
   .specialty-grid { gap: 1rem; }
