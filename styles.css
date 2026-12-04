@@ -30,8 +30,8 @@ nav a:hover, .contact-link:hover { text-decoration: underline; }
 .hero-lockup { display: grid; place-items: center; isolation: isolate; container-type: inline-size; }
 .hero-lockup > * { grid-area: 1 / 1; }
 .hero-lockup h1 {
-  font-size: min(8vw, 7.4rem);
-  font-size: 8.7cqw;
+  font-size: min(7.3vw, 6.9rem);
+  font-size: 8cqw;
   letter-spacing: -.085em;
   line-height: .95;
   font-weight: 900;
