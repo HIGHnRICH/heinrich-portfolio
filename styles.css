@@ -28,7 +28,7 @@ nav a:hover, .contact-link:hover { text-decoration: underline; }
 .hero-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 27%); gap: clamp(1.25rem, 4vw, 4rem); align-items: start; margin-bottom: 1.5rem; }
 .hero-profile .label { color: var(--muted); margin-bottom: .7rem; }
 .hero-portrait { position: relative; overflow: hidden; aspect-ratio: 1.15; background: var(--paper); }
-.hero-portrait img { position: absolute; width: 138%; height: auto; left: -38%; top: -95%; }
+.hero-portrait img { position: absolute; width: 138%; height: auto; left: -38%; top: -95%; filter: grayscale(1); }
 h1 { font-size: clamp(2.8rem, 6.75vw, 6.9rem); letter-spacing: -.083em; line-height: .93; font-weight: 900; margin-block: .25em .22em; }
 
 .hero-photo { position: relative; background: #444; }
