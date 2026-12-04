@@ -27,9 +27,17 @@ nav a:hover, .contact-link:hover { text-decoration: underline; }
 .hero-intro { margin-bottom: 1.5rem; }
 .hero-labels { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; }
 .hero-labels p:last-child { color: var(--muted); }
-.hero-lockup { display: grid; place-items: center; isolation: isolate; container-type: inline-size; }
+.hero-lockup {
+  display: grid;
+  justify-items: center;
+  isolation: isolate;
+  container-type: inline-size;
+  padding-bottom: clamp(.65rem, 4vw, 3.5rem);
+}
 .hero-lockup > * { grid-area: 1 / 1; }
 .hero-lockup h1 {
+  align-self: start;
+  margin-top: .3em;
   font-size: min(7.3vw, 6.9rem);
   font-size: 8cqw;
   letter-spacing: -.085em;
@@ -38,7 +46,12 @@ nav a:hover, .contact-link:hover { text-decoration: underline; }
   text-transform: uppercase;
   white-space: nowrap;
 }
-.hero-portrait { z-index: 1; width: min(33%, 28rem); pointer-events: none; }
+.hero-portrait {
+  z-index: 1;
+  width: min(23%, 19rem);
+  margin-top: 11cqw;
+  pointer-events: none;
+}
 .hero-portrait img { height: auto; filter: grayscale(1); }
 .bridge-feature {
   position: relative;
@@ -65,6 +78,16 @@ nav a:hover, .contact-link:hover { text-decoration: underline; }
 .bridge-feature .button:hover { background: var(--ink); color: var(--paper); }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    .hero-lockup { view-timeline-name: --portrait-view; }
+    .hero-portrait {
+      animation: portrait-parallax linear both;
+      animation-timeline: --portrait-view;
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes portrait-parallax {
+      from { transform: translateY(-28%); }
+      to { transform: translateY(19%); }
+    }
     .bridge-feature { view-timeline-name: --bridge-view; }
     .bridge-scene {
       inset-block: -16%;
@@ -110,7 +133,7 @@ footer .button:hover { color: var(--paper); background: var(--ink); border-color
 @media (max-width: 720px) {
   .header { grid-template-columns: 1fr auto; padding-block: .85rem; gap: .7rem; }
   nav { grid-row: 2; grid-column: 1 / -1; justify-content: start; }
-  .hero-portrait { width: 42%; }
+  .hero-portrait { width: 30%; }
   .bridge-feature { min-height: 31rem; }
   .hero-bottom, .section-head { flex-direction: column; align-items: start; }
   .automation-grid, .specialty-grid { grid-template-columns: 1fr; }
