@@ -48,7 +48,7 @@ nav a:hover, .contact-link:hover { text-decoration: underline; }
 }
 .hero-portrait {
   z-index: 1;
-  width: min(23%, 19rem);
+  width: min(42.55%, 35.15rem);
   margin-top: 11cqw;
   pointer-events: none;
 }
@@ -64,7 +64,7 @@ nav a:hover, .contact-link:hover { text-decoration: underline; }
   background: #272724;
 }
 .hero-photo { position: absolute; inset: 0; overflow: hidden; z-index: -1; }
-.bridge-scene { position: absolute; inset: 0; background: #444 url("viaduct.webp") center 52% / cover no-repeat; }
+.bridge-scene { position: absolute; inset: 0; background: #444 url("website-banner-1.png") center 52% / cover no-repeat; }
 .hero-photo::after {
   content: "";
   position: absolute;
@@ -137,8 +137,9 @@ footer .button:hover { color: var(--paper); background: var(--ink); border-color
 @media (max-width: 720px) {
   .header { grid-template-columns: 1fr auto; padding-block: .85rem; gap: .7rem; }
   nav { grid-row: 2; grid-column: 1 / -1; justify-content: start; }
-  .hero-portrait { width: 30%; }
+  .hero-portrait { width: 55.5%; }
   .bridge-feature { min-height: 31rem; }
+  .bridge-scene { background-position: 76% 52%; }
   .hero-bottom, .section-head { flex-direction: column; align-items: start; }
   .automation-grid, .specialty-grid { grid-template-columns: 1fr; }
   .specialty-grid { gap: 1rem; }
