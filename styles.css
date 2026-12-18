@@ -151,3 +151,7 @@ footer .button:hover { color: var(--paper); background: var(--ink); border-color
   .status { gap: .65rem; align-items: center; }
   .status span:last-child { text-align: right; }
 }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; min-width: 0; }
+.hero-actions .social-button { background: var(--ink); color: var(--paper); }
+.hero-actions .social-button:hover { background: var(--paper); color: var(--ink); }
